@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="ISO-8859-1">
+<title>Select Option</title>
+<!-- Latest compiled and minified CSS -->
+<link
+	href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+	rel="stylesheet">
+
+<!-- Latest compiled JavaScript -->
+<script
+	src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+<body
+	style="background: linear-gradient(135deg, #ffc0cb, #87ceeb); color: #333;">
+
+	<div class="container-fluid">
+
+		<div class="card"
+			style="margin-top: 20px; background-color: #f8f9fa; border: 1px solid #dee2e6; border-radius: 10px;">
+			<div class="card-header text-center"
+				style="background-color: #6495ed; color: white;">
+				<h4>Attendance Portal</h4>
+			</div>
+			<div class="d-flex justify-content-around">Faculty :
+				[[${faculty}]]</div>
+			<div class="d-flex justify-content-around">Semester:
+				[[${semester}]]</div>
+			<div class="d-flex justify-content-end">Date : [[${date}]]</div>
+			<hr class="border border-primary">
+
+			<div class="container" style="padding: 15px;">
+				<form action="/filter" method="post">
+					Course :<select name="course" class="form-control"
+						style="border-color: #6495ed;" required>
+						<option value="">Select</option>
+						<option th:each="c: ${Teacher}" th:value="${c.courseName}">
+							[[${c.courseName}]]</option>
+					</select> <br>
+					<div style="text-align: center;">
+						<!-- Center align the button -->
+						<button type="submit" class="btn btn-primary">Find</button>
+					</div>
+				</form>
+				<br>
+
+				<table class="table bg-warining" id="dataTable">
+					<thead>
+						<tr>
+							<th>Sid</th>
+							<th>Date</th>
+							<th>Name</th>
+							<th>Status</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr th:each="s:${sList}">
+							<td>[[${s.sid}]]</td>
+							<td>[[${date}]]</td>
+							<td>[[${s.fullName}]]</td>
+							<td><input type="checkbox" name="status"></td>
+
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</div>
+
+	<div class="d-flex justify-content-around">
+		<input type="submit" value="Add" class="btn btn-success"
+			onclick="sendData()"
+			style="background-color: #28a745; border-color: #28a745;">
+	</div>
+
+		
+
+	<script>
+    function sendData() {
+        let table = document.getElementById('dataTable');
+        let data = [];
+        for (let i = 1; i < table.rows.length; i++) {
+            let rowData = [];
+            let checkbox = table.rows[i].cells[3].querySelector('input[type="checkbox"]');
+            if (checkbox.checked) {
+                rowData.push(table.rows[i].cells[0].innerText); // Sid
+                rowData.push(table.rows[i].cells[1].innerText); // Date
+                rowData.push(table.rows[i].cells[2].innerText); // Name
+                rowData.push('Present'); // Status
+               
+            } else {
+                rowData.push(table.rows[i].cells[0].innerText); // Sid
+                rowData.push(table.rows[i].cells[1].innerText); // Date
+                rowData.push(table.rows[i].cells[2].innerText); // Name
+                rowData.push('Absent'); // Status
+            }
+            data.push(rowData);
+        }
+        console.log(data);
+        // Send data to backend
+        fetch('http://localhost:9000/data', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(data)
+        })
+        .then(response => {
+        	if (confirm("Attendance Update Successfully !!!")) {
+        		  // Redirect to another page
+        		  window.location.href = "/TeacherView";
+        		}
+            
+        })
+        .catch(error => {
+        	if (confirm("Attendance Update Faild !!!")) {
+      		  // Redirect to another page
+      		  window.location.href = "/TeacherView";  
+      		}
+        });
+        
+    }
+    
+</script>
+</body>
+</html>

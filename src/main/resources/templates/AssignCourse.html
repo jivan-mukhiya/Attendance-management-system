@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="ISO-8859-1">
+<title>Course Assign</title>
+</head>
+<body>
+	<th:block th:insert="AdminHeader.html"></th:block>
+	<div class="container-fluid">
+
+		<div class="card">
+			<div class="card-header text-center bg-primary text-white">
+				<h4>ASSIGN COURSE</h4>
+			</div>
+			<div class="card-body">
+
+				<form action="/Assign" method="post">
+
+					<div class="row p-2">
+
+						<div class="col-4">Course ID</div>
+						<div class="col-6">
+							<input type="text" name="Cid" class="form-control"
+								required="required">
+						</div>
+
+					</div>
+
+					<div class="row p-2">
+
+						<div class="col-4">Course Name</div>
+						<div class="col-6">
+							<input type="text" name="courseName" class="form-control"
+								required="required">
+						</div>
+
+					</div>
+
+					<div class="row p-2">
+
+						<div class="col-4">Faculty</div>
+						<div class="col-6">
+
+							<select name="faculty" class="form-control">
+								<option value="">Select</option>
+								<option th:each="f: ${FList}" th:value="${f.fid}">
+									[[${f.fname}]]</option>
+							</select>
+						</div>
+					</div>
+
+					<div class="row p-2">
+
+						<div class="col-4">Semester</div>
+						<div class="col-6">
+							<select name="semester" class="form-control">
+								<option value="">Select</option>
+								<option th:each="s: ${Slist}" th:value="${s.Sem_id}">
+									[[${s.semester}]]</option>
+							</select>
+						</div>
+					</div>
+
+					<div class="row p-2">
+
+						<div class="col-4">Teacher</div>
+						<div class="col-6">
+							<select name="teacher" class="form-control">
+								<option value="">Select</option>
+								<option th:each="t: ${Tlist}" th:value="${t.tid}">
+									[[${t.fullName}]]</option>
+							</select>
+						</div>
+					</div>
+
+
+					<div class="row p-2">
+						<div class="col-4"></div>
+						<div class="col-6">
+							<input type="submit" value="Add" class="btn btn-success btn-lg">
+						</div>
+					</div>
+
+				</form>
+
+			</div>
+
+			<div class="card-footer text-center bg-warning">
+				<h6>copyright@2023</h6>
+			</div>
+		</div>
+
+	</div>
+</body>
+</html>

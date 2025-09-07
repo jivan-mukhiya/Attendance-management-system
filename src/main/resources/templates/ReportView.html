@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="ISO-8859-1">
+<title>Report View</title>
+<!-- Latest compiled and minified CSS -->
+<link
+	href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+	rel="stylesheet">
+
+<!-- Latest compiled JavaScript -->
+<script
+	src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+<body
+	style="background: linear-gradient(45deg, #6fa25f, #8761aa); padding-top: 20px; position: relative; font-family: Arial, sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh;">
+
+	<div class="container"
+		style="padding: 15px; display: flex; flex-direction: column; align-items: center;">
+		<br>
+		<br>
+		<form action="/filterCourse" method="post">
+			<label for="course" style="color: white;">Course:</label> <select
+				id="course" name="course" class="form-control"
+				style="border-color: #6495ed; width: 100%;" required>
+				<option value="">Select</option>
+				<option th:each="c: ${course}" th:value="${c.courseName}">
+					[[${c.courseName}]]</option>
+			</select> <br>
+			<div style="text-align: center;">
+				<button type="submit" class="btn btn-primary">Find</button>
+			</div>
+		</form>
+
+		<div class="card"
+			style="width: 400px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); position: relative; margin-top: 20px;">
+			<div class="card-header text-center"
+				style="background-color: #6fa25f; color: white; border-radius: 10px 10px 0 0; padding: 10px;">
+				<h4>Attendance Details</h4>
+			</div>
+			<div class="card-body"
+				style="background-color: #f9f9f9; padding: 20px;">
+				<div class="d-flex justify-content-center">
+					<div>
+						<p>Total present: [[${Present}]]</p>
+						<p>Total Absent: [[${Absent}]]</p>
+						<p>Total day: [[${TotalDay}]]</p>
+						<p>Present Percentage: [[${presentPercentage}]] %</p>
+						<p>Absent Percentage: [[${absentPercentage}]] %</p>
+						<div class="note"
+							style="background-color: #f9f9f9; padding: 5px; border-radius: 0 0 5px 5px; font-style: italic; color: #888;">Note:
+							Student must have attendance present Percentage 60%</div>
+					</div>
+				</div>
+				<br>
+			</div>
+			<div class="card-footer text-center"
+				style="background-color: #6fa25f; color: white; border-radius: 0 0 10px 10px; padding: 10px;">
+				<h6>Copyright@2023</h6>
+			</div>
+		</div>
+
+		<a href="/report" class="btn btn-primary"
+			style="background-color: #8761aa; border-color: #8761aa; border-radius: 5px; padding: 5px 20px; font-family: Arial, sans-serif; margin-top: 20px;">Go
+			Back</a>
+	</div>
+</body>
+</html>

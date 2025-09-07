@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="ISO-8859-1">
+<title>Edit Admin</title>
+</head>
+<body>
+	<th:block th:insert="AdminHeader.html"></th:block>
+	<div class="container">
+		<div class="card" style="margin-top: 50px; border-radius: 10px;">
+			<div class="card-header"
+				style="background: #F08080; color: white; text-align: center; font-size: 30px; border-top-left-radius: 10px; border-top-right-radius: 10px;">
+				EDIT ADMIN</div>
+			<div class="card-body" style="background-color: aqua;">
+				<table class="table">
+					<thead>
+						<tr>
+							<th>Full Name</th>
+							<th>Address</th>
+							<th>Email</th>
+							<th>Age</th>
+							<th>Gender</th>
+							<th>phone</th>
+							<th>Action</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr th:each="A: ${Alist}">
+							<td>[[${A.fullName}]]</td>
+							<td>[[${A.address}]]</td>
+							<td>[[${A.email}]]</td>
+							<td>[[${A.age}]]</td>
+							<td>[[${A.gender}]]</td>
+							<td>[[${A.phone}]]</td>
+							<td><a th:href="@{/Admin/Edit(id=${A.Aid})}"><input
+									type="submit" value="Edit" class="btn btn-danger"></a></td>
+
+						</tr>
+
+					</tbody>
+				</table>
+
+			</div>
+			<div class="card-footer bg-warning text-center">copyright-texas@2024</div>
+		</div>
+	</div>
+</body>
+</html>

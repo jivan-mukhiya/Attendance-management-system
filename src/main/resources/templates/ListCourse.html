@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org">
+<head>
+<meta charset="ISO-8859-1">
+<title>List Course</title>
+</head>
+<body>
+	<th:block th:insert="AdminHeader.html"></th:block>
+	<div class="container">
+		<div class="card" style="margin-top: 50px; border-radius: 10px;">
+			<div class="card-header"
+				style="background:#F08080; color: white; text-align: center; font-size: 30px; border-top-left-radius: 10px; border-top-right-radius: 10px;">
+				COURSE LIST</div>
+			<div class="card-body" style="background-color: aqua;">
+				<table class="table">
+					<thead>
+						<tr>
+							<th>Course Id</th>
+							<th>courseName</th>
+							<th>semester</th>
+							<th>Faculty</th>
+							<th>Teacher</th>
+							<th>Action</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr th:each="C: ${Clist}">
+							<td>[[${C.Cid}]]</td>
+							<td>[[${C.courseName}]]</td>
+							<td>[[${C.semester.semester}]]</td>
+							<td>[[${C.faculty.fname}]]</td>
+							<td>[[${C.teacher?.fullName}]]</td>
+							<td><a th:href="@{/Course/edit(id=${C.Cid})}"><input
+									type="submit" value="Edit" class="btn btn-success"></a> <a
+								th:href="@{/Course/delete(id=${C.Cid})}"><input
+									type="submit" value="Delete" class="btn btn-danger"></a></td>
+						</tr>
+
+					</tbody>
+				</table>
+
+			</div>
+			<div class="card-footer bg-warning text-center">copyright-texas@2024</div>
+		</div>
+	</div>
+</body>
+
+</html>

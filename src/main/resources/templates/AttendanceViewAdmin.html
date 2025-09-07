@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="ISO-8859-1">
+<title>View Attendance</title>
+</head>
+<body
+	style="background-image: #B0C4DE; margin: 0; padding: 0; font-family: Arial, sans-serif;">
+	<th:block th:insert="AdminHeader.html"></th:block>
+	<div class="container-fluid">
+		<div class="card"
+			style="background-color: white; border-radius: 20px; border: 2px solid blue; margin-top: 20px;">
+			<div class="card-header"
+				style="background-color: blue; color: white; border-top-left-radius: 20px; border-top-right-radius: 20px; padding: 10px; text-align: center;">
+				<h4>Attendance Potel</h4>
+			</div>
+			<div class="d-flex justify-content-around">Faculty:
+				[[${faculty}]]</div>
+			<div class="d-flex justify-content-around">Semester:
+				[[${semester}]]</div>
+			<hr class="border border-primary">
+			<div class="container">
+				<form action="/attendanceFilter" method="post">
+					Faculty: <select class="form-select" name="faculty"
+						style="border-radius: 20px; border: 2px solid blue; padding: 8px 16px; background-color: white; color: blue; font-weight: bold;">
+						<option value="">Select</option>
+						<option th:each="f:${fList}" th:value="${f.fname}"
+							th:selected="${f.fname == faculty}"
+							style="background-color: white; color: blue; font-weight: bold;">
+							[[${f.fname}]]</option>
+					</select> Semester: <select class="form-select" name="semester"
+						style="border-radius: 20px; border: 2px solid blue; padding: 8px 16px; background-color: white; color: blue; font-weight: bold;">
+						<option value="">Select</option>
+						<option th:each="s:${sem}" th:value="${s.semester}"
+							style="background-color: white; color: blue; font-weight: bold;">
+							[[${s.semester}]]</option>
+					</select> Course Title: <select class="form-select" name="courseName"
+						style="border-radius: 20px; border: 2px solid blue; padding: 8px 16px; background-color: white; color: blue; font-weight: bold;">
+						<option value="">Select</option>
+						<option th:each="c:${course}" th:value="${c.courseName}"
+							style="background-color: white; color: blue; font-weight: bold;">
+							[[${c.courseName}]]</option>
+					</select> Date: <input class="form-select" name="date"
+						style="border-radius: 20px; border: 2px solid blue; padding: 8px 16px; background-color: white; color: blue; font-weight: bold;">
+					<br>
+					<button type="submit" class="btn btn-success  mx-auto d-block ">Find</button>
+				</form>
+				<hr>
+				<div style="text-align: right;">
+					<a href="/AttendanceCsv" download style="text-decoration: none;">
+						<button
+							style="background-color: #28a745; color: white; border: none; padding: 5px 10px; border-radius: 5px; cursor: pointer; position: relative;">
+							<span
+								style="position: absolute; left: 5px; top: 50%; transform: translateY(-50%);">
+								<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+									fill="currentColor" class="bi bi-file-earmark-spreadsheet"
+									viewBox="0 0 16 16">
+                    <path
+										d="M3 0h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2zm4 5.5a.5.5 0 0 0 0 1h1a.5.5 0 0 0 0-1H7zm0 2a.5.5 0 0 0 0 1h1a.5.5 0 0 0 0-1H7zm0 2a.5.5 0 0 0 0 1h1a.5.5 0 0 0 0-1H7zM6 7.5a.5.5 0 0 0-1 0v1a.5.5 0 0 0 1 0v-1zm0 2a.5.5 0 0 0-1 0v1a.5.5 0 0 0 1 0v-1zm0 2a.5.5 0 0 0-1 0v1a.5.5 0 0 0 1 0v-1zm3-4a.5.5 0 0 0-1 0v1a.5.5 0 0 0 1 0v-1zm0 2a.5.5 0 0 0-1 0v1a.5.5 0 0 0 1 0v-1zm0 2a.5.5 0 0 0-1 0v1a.5.5 0 0 0 1 0v-1zm3-4a.5.5 0 0 0-1 0v1a.5.5 0 0 0 1 0v-1zm0 2a.5.5 0 0 0-1 0v1a.5.5 0 0 0 1 0v-1zm0 2a.5.5 0 0 0-1 0v1a.5.5 0 0 0 1 0v-1z" />
+                </svg>
+							</span> <span style="margin-left: 20px;">Download CSV</span>
+						</button>
+					</a>
+				</div>
+				<br>
+				<table class="table"
+					style="border-radius: 20px; border: 2px solid blue;">
+					<thead>
+						<tr style="background-color: blue; color: white;">
+							<th>Date</th>
+							<th>Full Name</th>
+							<th>Status</th>
+							<th>Faculty</th>
+							<th>Semester</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr th:each="A:${Alist}" style="background-color: lightblue;">
+							<td>[[${A.date}]]</td>
+							<td>[[${A.name}]]</td>
+							<td>[[${A.staus}]]</td>
+							<td>[[${A.faculty}]]</td>
+							<td>[[${A.semester}]]</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</div>
+</body>
+</html>

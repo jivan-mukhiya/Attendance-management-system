@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="ISO-8859-1">
+<title>Teacher Edit From</title>
+</head>
+<body>
+	<th:block th:insert="AdminHeader.html"></th:block>
+	<div class="container-fluid">
+
+		<div class="card">
+			<div class="card-header text-center bg-primary text-white">
+				<h4>EDIT TEACHER FORM</h4>
+			</div>
+
+			<div class="card-body">
+
+				<form action="/Teacher/Update" method="post" th:object="${tlist}">
+
+					<div class="row p-2">
+
+						<div class="col-4">Fullname</div>
+						<div class="col-6">
+							<input type="text" th:field="*{fullName}" class="form-control">
+						</div>
+
+					</div>
+					<div class="row p-2">
+
+						<div class="col-4">Address</div>
+						<div class="col-6">
+							<input type="text" th:field="*{address}" class="form-control">
+						</div>
+
+					</div>
+
+					<div class="row p-2">
+
+						<div class="col-4">Gender</div>
+						<div class="col-6">
+							<input type="radio" th:field="*{gender}" value="male">
+							Male <input type="radio" th:field="*{gender}" value="female">
+							Female
+						</div>
+
+					</div>
+
+					<div class="row p-2">
+
+						<div class="col-4">age</div>
+						<div class="col-6">
+							<input type="text" th:field="*{age}" class="form-control">
+						</div>
+
+					</div>
+
+					<div class="row p-2">
+
+						<div class="col-4">Phone</div>
+						<div class="col-6">
+							<input type="tel" th:field="*{phone}" class="form-control"  pattern="[0-9]{10}" required>
+						</div>
+					</div>
+
+					<div class="row p-2">
+
+						<div class="col-4">Email</div>
+						<div class="col-6">
+							<input type="email" th:field="*{email}" class="form-control">
+						</div>
+					</div>
+
+
+					<div class="row p-2">
+
+						<div class="col-4">Department</div>
+						<div class="col-6">
+
+							<select name="department" class="form-control">
+								<option value="">Select</option>
+								<option th:each="d : ${dlist}" th:value="${d.dpt_id}" th:field="*{department}">
+									[[${d.dpt_name}]]</option>
+							</select>
+						</div>
+					</div>
+
+					<div class="row p-2">
+						<div class="col-4"></div>
+						<div class="col-6">
+							<input type="submit" value="Update"
+								class="btn btn-success btn-lg">
+						</div>
+					</div>
+					<input type="hidden" th:field="*{tid}">
+				</form>
+
+			</div>
+
+			<div class="card-footer text-center bg-warning">
+				<h6>copyright@2023</h6>
+			</div>
+		</div>
+
+	</div>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org">
+<head>
+<meta charset="ISO-8859-1">
+<title>Insert title here</title>
+</head>
+<body>
+	<th:block th:insert="AdminHeader.html"></th:block>
+	<div class="container-fluid">
+		<div class="card">
+			<div class="card-header" style="background: #F08080">
+				<h5 style="text-align: center; font-size: 30px">STUDENT LIST</h5>
+			</div>
+			<div class="card-body bg-info">
+				<form action="/studentFilter" method="post"
+					style="background-color: white; padding: 20px; border-radius: 5px; box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);">
+					<div
+						style="display: flex; justify-content: space-around; background-color: #0d6efd; padding: 10px; margin-bottom: 10px;">
+						<div style="margin-bottom: 10px;">
+							faculty : <select class="selectpicker" data-live-search="true"
+								name="faculty" style="width: 200px;" required>
+								<option value="">Select</option>
+								<option th:each="f: ${fList}" th:value="${f.fid}">[[${f.fname}]]</option>
+							</select>
+						</div>
+						<div style="margin-bottom: 10px;">
+							semester : <select class="selectpicker" data-live-search="true"
+								name="semester" style="width: 200px;" required>
+								<option value="">Select</option>
+								<option th:each="s: ${sem}" th:value="${s.Sem_id}">[[${s.semester}]]</option>
+							</select>
+						</div>
+						<button type="submit"
+							style="background-color: green; color: white; border: none; padding: 8px 20px; border-radius: 5px; cursor: pointer;">find</button>
+					</div>
+				</form>
+
+				<table class="table">
+					<thead>
+						<tr>
+							<th>Sid</th>
+							<th>Full Name</th>
+							<th>Semester</th>
+							<th>Faculty</th>
+							<th>Email</th>
+							<th>Details</th>
+
+						</tr>
+					</thead>
+					<tbody>
+						<tr th:each="l:${list}">
+							<td>[[${l.sid}]]</td>
+							<td>[[${l.fullName}]]</td>
+							<td>[[${l.semester.semester}]]</td>
+							<td>[[${l.faculty.fname}]]</td>
+							<td>[[${l.email}]]</td>
+							<td><a th:href="@{/Admin/Report(id=${l.sid})}"><input
+									type="submit" value="View Details" class="btn btn-success"></a></td>
+
+
+						</tr>
+
+					</tbody>
+				</table>
+
+			</div>
+		</div>
+	</div>
+</body>
+</html>

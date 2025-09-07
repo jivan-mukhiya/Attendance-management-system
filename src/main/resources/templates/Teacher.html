@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="ISO-8859-1">
+<title>Teacher</title>
+</head>
+<body style="background-color: #B0C4DE;">
+	<th:block th:insert="AdminHeader.html"></th:block>
+	<div class="container p-5 my-4 bg-primary text-white"
+		style="margin-bottom: 4rem;">
+		<h1 style="text-align: center;">WELCOME</h1>
+		<h3 style="text-align: center;">TEACHER</h3>
+		<br>
+		<div class="d-grid gap-2">
+			<a href="/addTeacher" class="btn btn-success role=button">ADD</a> <a
+				href="/ListTeacher" class="btn btn-success role=button">LIST</a> <a
+				href="/EditTeacher" class="btn btn-success role=button">EDIT</a> <a
+				href="/DeleteTeacher" class="btn btn-success role=button">DELETE</a>
+		</div>
+	</div>
+</body>
+
+
+</html>

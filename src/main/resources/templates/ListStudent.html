@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html xmlns:th="https://thymeleaf.org">
+<head>
+<meta charset="ISO-8859-1">
+<title>List Student</title>
+</head>
+<body>
+	<th:block th:insert="AdminHeader.html"></th:block>
+	<div class="container-fluid">
+		<div class="card">
+			<div class="card-header" style="background: #F08080">
+				<h5 style="text-align: center; font-size: 30px">STUDENT LIST</h5>
+			</div>
+			<div style="margin: 20px;">
+				<form action="/getfilter" method="post"
+					style="background-color: white; padding: 20px; border-radius: 5px; box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);">
+					<div
+						style="display: flex; justify-content: space-around; background-color: #0d6efd; padding: 10px; margin-bottom: 10px;">
+						<div style="margin-bottom: 10px;">
+							faculty : <select class="selectpicker" data-live-search="true"
+								name="faculty" style="width: 200px;" required>
+								<option value="">Select</option>
+								<option th:each="f: ${fList}" th:value="${f.fid}">[[${f.fname}]]</option>
+							</select>
+						</div>
+						<div style="margin-bottom: 10px;">
+							semester : <select class="selectpicker" data-live-search="true"
+								name="semester" style="width: 200px;" required>
+								<option value="">Select</option>
+								<option th:each="s: ${sem}" th:value="${s.Sem_id}">[[${s.semester}]]</option>
+							</select>
+						</div>
+						<button type="submit"
+							style="background-color: green; color: white; border: none; padding: 8px 20px; border-radius: 5px; cursor: pointer;">find</button>
+					</div>
+				</form>
+				<div style="text-align: right;">
+					<a href="/csv" download style="text-decoration: none;">
+						<button
+							style="background-color: #28a745; color: white; border: none; padding: 5px 10px; border-radius: 5px; cursor: pointer; position: relative;">
+							<span
+								style="position: absolute; left: 5px; top: 50%; transform: translateY(-50%);">
+								<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+									fill="currentColor" class="bi bi-file-earmark-spreadsheet"
+									viewBox="0 0 16 16">
+                    <path
+										d="M3 0h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2zm4 5.5a.5.5 0 0 0 0 1h1a.5.5 0 0 0 0-1H7zm0 2a.5.5 0 0 0 0 1h1a.5.5 0 0 0 0-1H7zm0 2a.5.5 0 0 0 0 1h1a.5.5 0 0 0 0-1H7zM6 7.5a.5.5 0 0 0-1 0v1a.5.5 0 0 0 1 0v-1zm0 2a.5.5 0 0 0-1 0v1a.5.5 0 0 0 1 0v-1zm0 2a.5.5 0 0 0-1 0v1a.5.5 0 0 0 1 0v-1zm3-4a.5.5 0 0 0-1 0v1a.5.5 0 0 0 1 0v-1zm0 2a.5.5 0 0 0-1 0v1a.5.5 0 0 0 1 0v-1zm0 2a.5.5 0 0 0-1 0v1a.5.5 0 0 0 1 0v-1zm3-4a.5.5 0 0 0-1 0v1a.5.5 0 0 0 1 0v-1zm0 2a.5.5 0 0 0-1 0v1a.5.5 0 0 0 1 0v-1zm0 2a.5.5 0 0 0-1 0v1a.5.5 0 0 0 1 0v-1z" />
+                </svg>
+							</span> <span style="margin-left: 20px;">Download CSV</span>
+						</button>
+					</a>
+				</div>
+			</div>
+			<div class="card-body bg-info">
+				<table class="table">
+					<thead>
+						<tr>
+							<th>Full Name</th>
+							<th>Address</th>
+							<th>Email</th>
+							<th>Age</th>
+							<th>Gender</th>
+							<th>phone</th>
+							<th>Faculty</th>
+							<th>Semester</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr th:each="s: ${sList}">
+							<td>[[${s.fullName}]]</td>
+							<td>[[${s.address}]]</td>
+							<td>[[${s.email}]]</td>
+							<td>[[${s.age}]]</td>
+							<td>[[${s.gender}]]</td>
+							<td>[[${s.Phone}]]</td>
+							<td>[[${s.faculty?.fname}]]</td>
+							<td>[[${s.semester?.semester}]]</td>
+
+						</tr>
+
+					</tbody>
+				</table>
+
+			</div>
+			<div class="card-footer bg-warning text-center">copyright-texas@2024</div>
+		</div>
+	</div>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html xmlns:th="https://thymeleaf.org">
+<head>
+<meta charset="ISO-8859-1">
+<title>Add Admin</title>
+</head>
+<body style="background: linear-gradient(135deg, yellow, pink);">
+	<th:block th:insert="AdminHeader.html"></th:block>
+	<div class="container-fluid">
+		<div class="card"
+			style="background-color: rgba(255, 255, 255, 0.9); border-radius: 10px;">
+			<div class="card-header text-center bg-success text-white">
+				<h4>ADD ADMIN</h4>
+			</div>
+
+			<div class="card-body">
+			
+					<p style="text-align: center;">[[${message}]]</p>
+				
+
+				<form action="/addAdminForm" method="post">
+
+					<div class="row p-2">
+						<div class="col-4">Fullname</div>
+						<div class="col-6">
+							<input type="text" name="fullName" class="form-control" required>
+						</div>
+					</div>
+
+					<div class="row p-2">
+						<div class="col-4">Address</div>
+						<div class="col-6">
+							<input type="text" name="address" class="form-control" required>
+						</div>
+					</div>
+
+					<div class="row p-2">
+						<div class="col-4">Gender</div>
+						<div class="col-6">
+							<input type="radio" name="gender" value="male" required> Male
+							<input type="radio" name="gender" value="female" required> Female
+						</div>
+					</div>
+
+					<div class="row p-2">
+						<div class="col-4">Age</div>
+						<div class="col-6">
+							<input type="text" name="age" class="form-control" required>
+						</div>
+					</div>
+
+					<!-- Phone -->
+					<div class="row p-2">
+						<div class="col-4">Phone</div>
+						<div class="col-6">
+							<input type="tel" name="phone" class="form-control"
+								pattern="[0-9]{10}" required>
+						</div>
+					</div>
+
+					<div class="row p-2">
+						<div class="col-4">Email</div>
+						<div class="col-6">
+							<input type="email" name="email" class="form-control" required>
+						</div>
+					</div>
+
+					<div class="row p-2">
+						<div class="col-4">Username</div>
+						<div class="col-6">
+							<input type="text" name="user.username" class="form-control" required>
+						</div>
+					</div>
+
+					<div class="row p-2">
+						<div class="col-4">Password</div>
+						<div class="col-6">
+							<input type="password" name="user.password" class="form-control" required>
+						</div>
+					</div>
+
+					<div class="row p-2">
+						<div class="col-4">Rolename</div>
+						<div class="col-6">
+							<input type="text" name="user.roleName" value="Admin" class="form-control" required>
+						</div>
+					</div>
+
+					<div class="row p-2">
+						<div class="col-4"></div>
+						<div class="col-6">
+							<input type="submit" value="Add" class="btn btn-success btn-lg">
+						</div>
+					</div>
+
+				</form>
+			</div>
+
+			
+		</div>
+
+	</div>
+</body>
+</html>
